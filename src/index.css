@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 218 75% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 75% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 75% 15%;
+
+    --primary: 218 75% 15%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 218 75% 15%;
+
+    --muted: 0 0% 95%;
+    --muted-foreground: 218 30% 40%;
+
+    --accent: 42 53% 55%;
+    --accent-foreground: 218 75% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 218 75% 15%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --gold: 42 53% 55%;
+    --gold-light: 42 53% 70%;
+    --gold-dark: 42 53% 45%;
+    --navy: 218 75% 15%;
+    --navy-light: 218 60% 25%;
+    --gray-warm: 30 5% 96%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(218 75% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(218 75% 15% / 0.1), 0 2px 4px -2px hsl(218 75% 15% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(218 75% 15% / 0.1), 0 4px 6px -4px hsl(218 75% 15% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(218 75% 15% / 0.1), 0 8px 10px -6px hsl(218 75% 15% / 0.1);
+    --shadow-card: 0 4px 20px hsl(218 75% 15% / 0.08);
+    --shadow-card-hover: 0 8px 30px hsl(218 75% 15% / 0.12);
+
+    /* Sidebar - keeping defaults */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 218 75% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 218 75% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 218 75% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 218 75% 15%;
+
+    --secondary: 218 60% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 218 60% 20%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 42 53% 55%;
+    --accent-foreground: 218 75% 15%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 218 60% 20%;
+    --input: 218 60% 20%;
+    --ring: 0 0% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-[hsl(var(--gold-dark))] via-[hsl(var(--gold))] to-[hsl(var(--gold-light))] bg-clip-text text-transparent;
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .hover-gold:hover {
+    color: hsl(var(--gold));
+  }
+
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+
+  .text-navy {
+    color: hsl(var(--navy));
+  }
+
+  .bg-gray-warm {
+    background-color: hsl(var(--gray-warm));
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes count-up {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.8s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.8s ease-out forwards;
+  }
+
+  .animate-count-up {
+    animation: count-up 0.6s ease-out forwards;
+  }
+
+  .animation-delay-100 { animation-delay: 0.1s; }
+  .animation-delay-200 { animation-delay: 0.2s; }
+  .animation-delay-300 { animation-delay: 0.3s; }
+  .animation-delay-400 { animation-delay: 0.4s; }
+  .animation-delay-500 { animation-delay: 0.5s; }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-hover:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply bg-navy text-white px-8 py-4 font-medium tracking-wide transition-all duration-300;
+  }
+
+  .btn-primary:hover {
+    @apply opacity-90;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-gold {
+    @apply bg-gold text-navy px-8 py-4 font-semibold tracking-wide transition-all duration-300;
+  }
+
+  .btn-gold:hover {
+    background-color: hsl(var(--gold-dark));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-outline {
+    @apply border-2 border-current px-8 py-4 font-medium tracking-wide transition-all duration-300 bg-transparent;
+  }
+
+  .btn-outline:hover {
+    @apply bg-white text-navy;
+  }
+
+  /* Section backgrounds */
+  .bg-section-light {
+    background-color: hsl(var(--gray-warm));
+  }
+
+  .bg-section-navy {
+    background-color: hsl(var(--navy));
+  }
+
+  /* Divider */
+  .divider-gold {
+    @apply w-20 h-1 bg-gold mx-auto;
+  }
+
+  /* Link underline animation */
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gold transition-all duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
